@@ -23,7 +23,7 @@ abstract final class GameRules {
 
   // Hourly stat changes (used by Pet.afterHour)
   static const int hoursPerDay = 24;
-  static const int homeHungerPerHour = 10;
+  static const int homeHungerPerHour = 12;
   static const int homeHappinessPerHour = -5;
   static const int homeEnergyPerHour = -5;
   static const int sleepEnergyPerHour = 20;

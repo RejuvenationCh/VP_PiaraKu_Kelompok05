@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../achievements/achievement_screen.dart';
 import '../expeditions/expedition_screen.dart';
-import '../pets/pet_screen.dart';
 import '../shop/shop_screen.dart';
 import '../wallet/wallet_screen.dart';
 import 'game_shell_view_model.dart';
@@ -14,7 +13,7 @@ class GameShell extends StatelessWidget {
     super.key,
     required this.viewModel,
     this.screens = const [
-      PetScreen(),
+      Center(child: Text('Belum ada layar peliharaan.')),
       ShopScreen(),
       ExpeditionScreen(),
       AchievementScreen(),

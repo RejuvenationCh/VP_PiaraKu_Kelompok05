@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vp_afl3_group5/main.dart';
 import 'package:vp_afl3_group5/ui/achievements/achievement_screen.dart';
 import 'package:vp_afl3_group5/ui/expeditions/expedition_screen.dart';
-import 'package:vp_afl3_group5/ui/pets/pet_screen.dart';
 import 'package:vp_afl3_group5/ui/shop/shop_screen.dart';
 import 'package:vp_afl3_group5/ui/wallet/wallet_screen.dart';
 
@@ -11,7 +10,7 @@ void main() {
   testWidgets('Tabs and wallet open from the app shell', (tester) async {
     await tester.pumpWidget(const PiaraKuApp());
 
-    expect(find.byType(PetScreen), findsOneWidget);
+    expect(find.text('Belum ada layar peliharaan.'), findsOneWidget);
 
     await tester.tap(find.text('Toko'));
     await tester.pumpAndSettle();

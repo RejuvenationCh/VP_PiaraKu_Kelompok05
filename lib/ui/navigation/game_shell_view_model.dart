@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../rules/game_rules.dart';
+import '../../domain/rules/game_rules.dart';
 
 /// Single ViewModel for the app shell (NFR-ARS-02).
 /// Listens to shared clock, wallet, and achievement sources so coins, hour,
