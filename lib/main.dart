@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'ui/achievements/achievement_screen.dart';
+import 'ui/achievements/achievement_view_model.dart';
 import 'ui/expeditions/expedition_screen.dart';
 import 'ui/pets/pet_screen.dart';
 import 'ui/shop/shop_screen.dart';
@@ -31,14 +32,22 @@ class _GameHomeState extends State<_GameHome> {
   static const _coins = 100;
   static const _hour = 0;
 
-  static const _screens = [
-    PetScreen(),
-    ShopScreen(),
-    ExpeditionScreen(),
-    AchievementScreen(),
+  final _achievementViewModel = AchievementViewModel();
+
+  late final _screens = [
+    const PetScreen(),
+    const ShopScreen(),
+    const ExpeditionScreen(),
+    AchievementScreen(viewModel: _achievementViewModel),
   ];
 
   int _selectedTab = 0;
+
+  @override
+  void dispose() {
+    _achievementViewModel.dispose();
+    super.dispose();
+  }
 
   void _openWallet() {
     Navigator.of(context).push<void>(
