@@ -16,19 +16,23 @@ class GameShell extends StatelessWidget {
       Center(child: Text('Belum ada layar ekspedisi.')),
       Center(child: Text('Belum ada layar pencapaian.')),
     ],
+    this.walletBuilder,
   });
 
   final GameShellViewModel viewModel;
   final List<Widget> screens;
+  final WidgetBuilder? walletBuilder;
 
   void _openWallet(BuildContext context) {
     Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (context) => ListenableBuilder(
-          listenable: viewModel,
-          builder: (context, _) =>
-              WalletScreen(coins: viewModel.coins, hour: viewModel.hour),
-        ),
+        builder:
+            walletBuilder ??
+            (context) => ListenableBuilder(
+              listenable: viewModel,
+              builder: (context, _) =>
+                  WalletScreen(coins: viewModel.coins, hour: viewModel.hour),
+            ),
       ),
     );
   }

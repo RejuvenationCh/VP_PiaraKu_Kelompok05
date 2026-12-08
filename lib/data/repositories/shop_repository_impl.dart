@@ -15,7 +15,13 @@ class ShopRepositoryImpl implements ShopRepository {
   Future<List<Item>> fetchCatalog() async {
     try {
       final catalog = await _service.fetchCatalog();
-      return catalog.map((item) => item as Item).toList();
+      return catalog.map((raw) {
+        final known = ItemCatalog.byId(raw['id'] as String);
+        return known.copyWith(
+          name: raw['name'] as String?,
+          price: raw['price'] as int?,
+        );
+      }).toList();
     } catch (_) {
       throw GameFailure.shopUnavailable;
     }
