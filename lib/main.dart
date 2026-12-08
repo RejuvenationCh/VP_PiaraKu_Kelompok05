@@ -1,89 +1,42 @@
 import 'package:flutter/material.dart';
 
-import 'ui/achievements/achievement_screen.dart';
-import 'ui/expeditions/expedition_screen.dart';
-import 'ui/pets/pet_screen.dart';
-import 'ui/shop/shop_screen.dart';
-import 'ui/wallet/wallet_screen.dart';
+import 'dependencies.dart';
+import 'ui/navigation/game_shell.dart';
+import 'ui/navigation/game_shell_view_model.dart';
 
-void main() {
-  runApp(const PiaraKuApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final dependencies = await AppDependencies.create();
+  runApp(PiaraKuApp(dependencies: dependencies));
 }
 
-class PiaraKuApp extends StatelessWidget {
-  const PiaraKuApp({super.key});
+class PiaraKuApp extends StatefulWidget {
+  const PiaraKuApp({super.key, this.dependencies, this.shellViewModel});
+
+  final AppDependencies? dependencies;
+  final GameShellViewModel? shellViewModel;
 
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(title: 'PiaraKu', home: _GameHome());
-  }
+  State<PiaraKuApp> createState() => _PiaraKuAppState();
 }
 
-class _GameHome extends StatefulWidget {
-  const _GameHome();
+class _PiaraKuAppState extends State<PiaraKuApp> {
+  GameShellViewModel? _ownedViewModel;
+
+  GameShellViewModel get _shellViewModel =>
+      widget.shellViewModel ?? (_ownedViewModel ??= GameShellViewModel());
 
   @override
-  State<_GameHome> createState() => _GameHomeState();
-}
-
-class _GameHomeState extends State<_GameHome> {
-  // Replace these preview values with the shared wallet and clock state.
-  static const _coins = 100;
-  static const _hour = 0;
-
-  static const _screens = [
-    PetScreen(),
-    ShopScreen(),
-    ExpeditionScreen(),
-    AchievementScreen(),
-  ];
-
-  int _selectedTab = 0;
-
-  void _openWallet() {
-    Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder: (context) => const WalletScreen(coins: _coins, hour: _hour),
-      ),
-    );
+  void dispose() {
+    _ownedViewModel?.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('PiaraKu'),
-        actions: [
-          ActionChip(
-            avatar: const Icon(Icons.account_balance_wallet_outlined),
-            label: const Text('$_coins koin'),
-            tooltip: 'Buka Dompet',
-            onPressed: _openWallet,
-          ),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Center(child: Text('Jam $_hour')),
-          ),
-        ],
-      ),
-      body: _screens[_selectedTab],
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedTab,
-        onDestinationSelected: (index) {
-          setState(() {
-            _selectedTab = index;
-          });
-        },
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.pets), label: 'Peliharaan'),
-          NavigationDestination(icon: Icon(Icons.storefront), label: 'Toko'),
-          NavigationDestination(icon: Icon(Icons.explore), label: 'Ekspedisi'),
-          NavigationDestination(
-            icon: Icon(Icons.emoji_events),
-            label: 'Pencapaian',
-          ),
-        ],
-      ),
+    return MaterialApp(
+      title: 'PiaraKu',
+      home: GameShell(viewModel: _shellViewModel),
     );
   }
 }
