@@ -1,30 +1,40 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:vp_afl3_group5/main.dart';
+import 'package:vp_afl3_group5/ui/achievements/achievement_screen.dart';
+import 'package:vp_afl3_group5/ui/expeditions/expedition_screen.dart';
+import 'package:vp_afl3_group5/ui/pets/pet_screen.dart';
+import 'package:vp_afl3_group5/ui/shop/shop_screen.dart';
+import 'package:vp_afl3_group5/ui/wallet/wallet_screen.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Tabs and wallet open from the app shell', (tester) async {
+    await tester.pumpWidget(const PiaraKuApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.byType(PetScreen), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.tap(find.text('Toko'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ShopScreen), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('Ekspedisi'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ExpeditionScreen), findsOneWidget);
+
+    await tester.tap(find.text('Pencapaian'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AchievementScreen), findsOneWidget);
+
+    await tester.tap(find.byType(ActionChip));
+    await tester.pumpAndSettle();
+    expect(find.byType(WalletScreen), findsOneWidget);
+    expect(find.text('Saldo: 100 koin'), findsOneWidget);
+    expect(find.text('Jam 0'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(AchievementScreen), findsOneWidget);
+    expect(find.text('100 koin'), findsOneWidget);
+    expect(find.text('Jam 0'), findsOneWidget);
   });
 }
