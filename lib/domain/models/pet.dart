@@ -6,19 +6,19 @@ enum PetStatus { sick, hungry, tired, healthy }
 
 extension PetStageLabel on PetStage {
   String get label => switch (this) {
-        PetStage.baby => 'Bayi',
-        PetStage.teen => 'Remaja',
-        PetStage.adult => 'Dewasa',
-      };
+    PetStage.baby => 'Bayi',
+    PetStage.teen => 'Remaja',
+    PetStage.adult => 'Dewasa',
+  };
 }
 
 extension PetStatusLabel on PetStatus {
   String get label => switch (this) {
-        PetStatus.sick => 'Sakit',
-        PetStatus.hungry => 'Lapar',
-        PetStatus.tired => 'Lelah',
-        PetStatus.healthy => 'Sehat',
-      };
+    PetStatus.sick => 'Sakit',
+    PetStatus.hungry => 'Lapar',
+    PetStatus.tired => 'Lelah',
+    PetStatus.healthy => 'Sehat',
+  };
 }
 
 /// Immutable (NFR-ARS-11). Stats are always clamped to 0-100.
@@ -34,9 +34,9 @@ class Pet {
     this.cp = 0,
     this.sickHours = 0,
     this.lastVitaminDay,
-  })  : hunger = GameRules.clampStat(hunger),
-        happiness = GameRules.clampStat(happiness),
-        energy = GameRules.clampStat(energy);
+  }) : hunger = GameRules.clampStat(hunger),
+       happiness = GameRules.clampStat(happiness),
+       energy = GameRules.clampStat(energy);
 
   final String id;
   final String name;
@@ -49,7 +49,8 @@ class Pet {
   final int? lastVitaminDay;
 
   PetStatus get status {
-    if (hunger >= GameRules.sickHunger || happiness <= GameRules.sickHappiness) {
+    if (hunger >= GameRules.sickHunger ||
+        happiness <= GameRules.sickHappiness) {
       return PetStatus.sick;
     }
     if (hunger >= GameRules.hungryHunger) return PetStatus.hungry;
@@ -58,7 +59,9 @@ class Pet {
   }
 
   PetStage get stage {
-    if (age >= GameRules.adultAge && cp >= GameRules.adultCp) return PetStage.adult;
+    if (age >= GameRules.adultAge && cp >= GameRules.adultCp) {
+      return PetStage.adult;
+    }
     if (age >= GameRules.teenAge) return PetStage.teen;
     return PetStage.baby;
   }
@@ -72,22 +75,23 @@ class Pet {
     int? cp,
     int? sickHours,
     int? lastVitaminDay,
-  }) =>
-      Pet(
-        id: id,
-        name: name ?? this.name,
-        hunger: hunger ?? this.hunger,
-        happiness: happiness ?? this.happiness,
-        energy: energy ?? this.energy,
-        age: age ?? this.age,
-        cp: cp ?? this.cp,
-        sickHours: sickHours ?? this.sickHours,
-        lastVitaminDay: lastVitaminDay ?? this.lastVitaminDay,
-      );
+  }) => Pet(
+    id: id,
+    name: name ?? this.name,
+    hunger: hunger ?? this.hunger,
+    happiness: happiness ?? this.happiness,
+    energy: energy ?? this.energy,
+    age: age ?? this.age,
+    cp: cp ?? this.cp,
+    sickHours: sickHours ?? this.sickHours,
+    lastVitaminDay: lastVitaminDay ?? this.lastVitaminDay,
+  );
 
   /// FR-WKT-03: stats after one simulated hour.
   Pet afterHour({required bool sleeping, required bool onExpedition}) {
-    var h = hunger, ha = happiness, e = energy;
+    var h = hunger;
+    var ha = happiness;
+    var e = energy;
     if (onExpedition) {
       h += GameRules.expeditionHungerPerHour;
     } else if (sleeping) {
@@ -102,26 +106,26 @@ class Pet {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'hunger': hunger,
-        'happiness': happiness,
-        'energy': energy,
-        'age': age,
-        'cp': cp,
-        'sickHours': sickHours,
-        'lastVitaminDay': lastVitaminDay,
-      };
+    'id': id,
+    'name': name,
+    'hunger': hunger,
+    'happiness': happiness,
+    'energy': energy,
+    'age': age,
+    'cp': cp,
+    'sickHours': sickHours,
+    'lastVitaminDay': lastVitaminDay,
+  };
 
   factory Pet.fromJson(Map<String, dynamic> j) => Pet(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        hunger: j['hunger'] as int,
-        happiness: j['happiness'] as int,
-        energy: j['energy'] as int,
-        age: j['age'] as int,
-        cp: j['cp'] as int,
-        sickHours: j['sickHours'] as int,
-        lastVitaminDay: j['lastVitaminDay'] as int?,
-      );
+    id: j['id'] as String,
+    name: j['name'] as String,
+    hunger: j['hunger'] as int,
+    happiness: j['happiness'] as int,
+    energy: j['energy'] as int,
+    age: j['age'] as int,
+    cp: j['cp'] as int,
+    sickHours: j['sickHours'] as int,
+    lastVitaminDay: j['lastVitaminDay'] as int?,
+  );
 }

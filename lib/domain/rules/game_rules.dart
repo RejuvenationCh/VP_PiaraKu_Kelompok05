@@ -30,7 +30,8 @@ abstract final class GameRules {
   static const int sleepHungerPerHour = 5;
   static const int expeditionHungerPerHour = 5;
 
-  // Cross-module capacity limit (Module B Shop + Module C Expedition rewards)
+  // Cross-module capacity and twist limits
+  static const int maxObatPerDay = 2;
   static const int maxInventoryCapacity = 10;
 
   static int clampStat(int value) => value.clamp(minStat, maxStat);
@@ -41,6 +42,7 @@ abstract final class GameRules {
   /// 50% of purchase price, rounded down (FR-TKO-04, FR-EKS-05).
   static int sellPrice(int purchasePrice) => purchasePrice ~/ 2;
 }
+
 /// Aturan Modul B (Shop & Wallet).
 abstract final class ShopRules {
   /// Kapasitas tas, memakai batas bersama dari GameRules.
