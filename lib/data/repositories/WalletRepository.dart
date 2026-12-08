@@ -1,17 +1,13 @@
 import 'package:flutter/foundation.dart';
+import 'package:vp_afl3_group5/domain/models/coin_transaction.dart';
 
-import '../../domain/models/coin_transaction.dart';
-
-/// Kontrak antar modul: dipakai A, B, dan C.
+/// Kontrak repository. `implements Listenable` supaya Provider
+/// bisa rebuild UI walaupun tipe static-nya adalah interface ini.
 abstract class WalletRepository implements Listenable {
-  /// 100 + jumlah semua transaksi (FR-TKO-06).
+  List<CoinTransaction> get transactions;
   int get balance;
 
-  /// Urut dari yang paling lama.
-  List<CoinTransaction> get transactions;
-
-  /// Satu-satunya cara mengubah koin. Melempar GameFailure.notEnoughCoins
-  /// bila saldo akan negatif (FR-TKO-07).
+  /// Throw [GameFailure.notEnoughCoins] kalau saldo nda cukup.
   Future<void> addTransaction({
     required int hour,
     required int amount,
