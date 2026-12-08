@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 import '../../data/repositories/expedition_repository.dart';
-import '../../data/repositories/GameClockRepository.dart';
-import '../../data/repositories/PetRepository.dart';
+import '../../data/repositories/game_clock_repository.dart';
+import '../../data/repositories/pet_repository.dart';
 import '../../domain/models/expedition.dart';
 import '../../domain/models/item.dart';
 import '../../domain/models/pet.dart';

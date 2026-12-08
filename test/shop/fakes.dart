@@ -10,10 +10,21 @@ import 'package:vp_afl3_group5/domain/models/game_failure.dart';
 import 'package:vp_afl3_group5/domain/models/item.dart';
 
 class FakeClock extends ChangeNotifier implements GameClockRepository {
+  @override
   int hour = 0;
 
   @override
   int get currentHour => hour;
+
+  @override
+  int get day => (hour ~/ 24) + 1;
+
+  @override
+  Future<int> advanceOneHour() async {
+    hour++;
+    notifyListeners();
+    return hour;
+  }
 }
 
 class FakeWallet extends ChangeNotifier implements WalletRepository {

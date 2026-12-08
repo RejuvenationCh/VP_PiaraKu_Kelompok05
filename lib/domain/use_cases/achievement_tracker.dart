@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../data/repositories/achievement_repository.dart';
-import '../../data/repositories/GameClockRepository.dart';
+import '../../data/repositories/game_clock_repository.dart';
 import '../models/achievement.dart';
 import '../models/pet.dart';
 import '../repositories/wallet_repository.dart';

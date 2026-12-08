@@ -1,8 +1,8 @@
-import '../../data/repository/inter_module_contracts.dart';
-import '../../data/repository/petrepository.dart';
+import '../../data/repositories/inter_module_contracts.dart';
+import '../../data/repositories/pet_repository.dart';
 import '../rules/pet_rules.dart';
 import 'action_result.dart';
-import 'AdvanceTimeUseCase.dart';
+import 'advance_time_use_case.dart';
 
 /// FR-PET-04: pet terpilih tidur 3 jam; jam global maju 3 dan FR-WKT-02
 /// dijalankan untuk setiap jam (pet lain mengikuti kondisinya sendiri).

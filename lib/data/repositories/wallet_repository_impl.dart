@@ -4,7 +4,7 @@ import '../../domain/models/coin_transaction.dart';
 import '../../domain/models/game_failure.dart';
 import '../../domain/repositories/wallet_repository.dart' as module_c;
 import '../../domain/rules/game_rules.dart';
-import '../Repository/inter_module_contracts.dart' as module_a;
+import 'inter_module_contracts.dart' as module_a;
 import '../services/storage_service.dart';
 import 'wallet_repository.dart';
 

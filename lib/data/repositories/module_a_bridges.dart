@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/models/game_event.dart';
 import '../../domain/use_cases/achievement_tracker.dart' as module_c;
-import '../Repository/PetRepository.dart';
-import '../Repository/inter_module_contracts.dart' as module_a;
+import 'inter_module_contracts.dart' as module_a;
+import 'pet_repository.dart';
 import 'expedition_repository.dart' as module_c_exp;
 import 'inventory_repository.dart' as module_b_inv;
 

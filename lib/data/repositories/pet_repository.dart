@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/models/pet.dart';
 import '../../domain/rules/game_rules.dart';
-import '../repositories/PetRepository.dart' as module_c;
 import '../services/storage_service.dart';
 
 abstract class PetRepository implements Listenable {
@@ -17,8 +16,7 @@ abstract class PetRepository implements Listenable {
   void remove(String id);
 }
 
-class PetRepositoryImpl extends ChangeNotifier
-    implements PetRepository, module_c.PetRepository {
+class PetRepositoryImpl extends ChangeNotifier implements PetRepository {
   PetRepositoryImpl(this._storage) {
     _restore();
   }

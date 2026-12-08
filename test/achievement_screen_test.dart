@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vp_afl3_group5/data/repositories/GameClockRepository.dart';
+import 'package:vp_afl3_group5/data/repositories/game_clock_repository.dart';
 import 'package:vp_afl3_group5/data/repositories/achievement_repository.dart';
 import 'package:vp_afl3_group5/data/services/storage_service.dart';
 import 'package:vp_afl3_group5/domain/models/achievement.dart';
@@ -14,6 +14,9 @@ import 'package:vp_afl3_group5/ui/achievements/achievement_view_model.dart';
 class _FakeClock extends ChangeNotifier implements GameClockRepository {
   @override
   int get hour => 0;
+
+  @override
+  int get currentHour => hour;
 
   @override
   int get day => GameRules.dayOf(hour);

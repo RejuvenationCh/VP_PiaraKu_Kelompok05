@@ -65,8 +65,8 @@ class ShopViewModel extends ChangeNotifier {
   int get bagCount => _inventory.totalCount;
   int get bagCapacity => GameRules.maxInventoryCapacity;
   List<int> get quantityOptions => [
-      for (var q = 1; q <= GameRules.maxInventoryCapacity; q++) q
-      ];
+    for (var q = 1; q <= ShopRules.maxBuyQuantity; q++) q,
+  ];
 
   List<InventoryEntry> get inventory => [
         for (final entry in _inventory.items.entries)

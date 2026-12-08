@@ -1,16 +1,16 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../data/repository/GameClockRepository.dart';
-import '../../../data/repository/inter_module_contracts.dart';
-import '../../../data/repository/PetRepository.dart';
-import '../../../domain/models/pet.dart';
-import '../../../domain/rules/pet_rules.dart';
-import '../../../domain/use-case/action_result.dart';
-import '../../../domain/use-case/AdoptPetUseCase.dart';
-import '../../../domain/use-case/AdvanceTimeUseCase.dart';
-import '../../../domain/use-case/FeedPetUseCase.dart';
-import '../../../domain/use-case/play_pet_use_case.dart';
-import '../../../domain/use-case/Sleep_pet_use_case.dart';
+import '../../data/repositories/game_clock_repository.dart';
+import '../../data/repositories/inter_module_contracts.dart';
+import '../../data/repositories/pet_repository.dart';
+import '../../domain/models/pet.dart';
+import '../../domain/rules/pet_rules.dart';
+import '../../domain/use_cases/action_result.dart';
+import '../../domain/use_cases/adopt_pet_use_case.dart';
+import '../../domain/use_cases/advance_time_use_case.dart';
+import '../../domain/use_cases/feed_pet_use_case.dart';
+import '../../domain/use_cases/play_pet_use_case.dart';
+import '../../domain/use_cases/sleep_pet_use_case.dart';
 
 /// ViewModel layar Pets (UI-01, UI-02). Semua dependensi lewat konstruktor
 /// (NFR-ARS-03). Penolakan/error diubah menjadi pesan di state, bukan

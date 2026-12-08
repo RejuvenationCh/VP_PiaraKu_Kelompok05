@@ -1,6 +1,6 @@
-import '../../data/repository/GameClockRepository.dart';
-import '../../data/repository/inter_module_contracts.dart';
-import '../../data/repository/PetRepository.dart';
+import '../../data/repositories/game_clock_repository.dart';
+import '../../data/repositories/inter_module_contracts.dart';
+import '../../data/repositories/pet_repository.dart';
 import '../models/game_event.dart';
 import '../models/pet.dart';
 import '../rules/pet_rules.dart';

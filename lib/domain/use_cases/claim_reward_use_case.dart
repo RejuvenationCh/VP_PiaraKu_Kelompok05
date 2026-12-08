@@ -1,5 +1,5 @@
 import '../../data/repositories/expedition_repository.dart';
-import '../../data/repositories/GameClockRepository.dart';
+import '../../data/repositories/game_clock_repository.dart';
 import '../../data/repositories/inventory_repository.dart';
 import '../models/expedition.dart';
 import '../models/item.dart';
