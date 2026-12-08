@@ -23,7 +23,7 @@ class SellItemUseCase {
 
     final item = ItemCatalog.byId(itemId);
     await _inventory.remove(itemId);
-    await _wallet.addCoins(
+    await _wallet.addTransaction(
       amount: GameRules.sellPrice(item.price),
       hour: _clock.currentHour,
       description: 'Jual ${item.name}',
