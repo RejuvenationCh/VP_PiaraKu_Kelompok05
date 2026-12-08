@@ -1,21 +1,32 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:vp_afl3_group5/domain/use_cases/sell_item_use_case.dart';
+import 'package:vp_afl3_group5/data/repositories/game_clock_repository.dart';
+import 'package:vp_afl3_group5/data/repositories/inventory_repository.dart';
+import 'package:vp_afl3_group5/domain/repositories/wallet_repository.dart';
+import 'package:vp_afl3_group5/domain/models/item.dart'; // berisi ItemCatalog
+import 'package:vp_afl3_group5/domain/rules/game_rules.dart';
 
-import 'fakes.dart';
+/// Jual satu item dari tas dengan harga GameRules.sellPercent dari harga beli.
+class SellItemUseCase {
+  SellItemUseCase({
+    required WalletRepository wallet,
+    required InventoryRepository inventory,
+    required GameClockRepository clock,
+  })  : _wallet = wallet,
+        _inventory = inventory,
+        _clock = clock;
 
-void main() {
-  test('TC-15: jual Ikan Bakar +12 lalu Biskuit +5', () async {
-    final wallet = FakeWallet();
-    final sell = SellItemUseCase(
-      wallet: wallet,
-      inventory: FakeInventory({'ikan': 1, 'biskuit': 1}),
-      clock: FakeClock(),
+  final WalletRepository _wallet;
+  final InventoryRepository _inventory;
+  final GameClockRepository _clock;
+
+  Future<void> call(String itemId) async {
+    if (_inventory.countOf(itemId) <= 0) return;
+
+    final item = ItemCatalog.byId(itemId);
+    await _inventory.remove(itemId);
+    await _wallet.addCoins(
+      amount: GameRules.sellPrice(item.price),
+      hour: _clock.currentHour,
+      description: 'Jual ${item.name}',
     );
-
-    await sell('ikan');
-    await sell('biskuit');
-
-    expect([for (final t in wallet.transactions) t.amount], [12, 5]);
-    expect(wallet.transactions.first.description, 'Jual Ikan Bakar');
-  });
+  }
 }

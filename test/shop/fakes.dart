@@ -4,17 +4,16 @@ import 'package:flutter/foundation.dart';
 import 'package:vp_afl3_group5/data/repositories/game_clock_repository.dart';
 import 'package:vp_afl3_group5/data/repositories/inventory_repository.dart';
 import 'package:vp_afl3_group5/data/repositories/shop_repository.dart';
-import 'package:vp_afl3_group5/domain/repositories/wallet_repository.dart';
+import 'package:vp_afl3_group5/data/repositories/wallet_repository.dart';
 import 'package:vp_afl3_group5/domain/models/coin_transaction.dart';
 import 'package:vp_afl3_group5/domain/models/game_failure.dart';
 import 'package:vp_afl3_group5/domain/models/item.dart';
 
 class FakeClock extends ChangeNotifier implements GameClockRepository {
-  @override
   int hour = 0;
 
   @override
-  int advance() => ++hour;
+  int get currentHour => hour;
 }
 
 class FakeWallet extends ChangeNotifier implements WalletRepository {
@@ -28,14 +27,6 @@ class FakeWallet extends ChangeNotifier implements WalletRepository {
   @override
   int get balance =>
       transactions.fold(startBalance, (total, t) => total + t.amount);
-
-  @override
-  Future<void> addCoins({
-    required int amount,
-    required int hour,
-    required String description,
-  }) =>
-      addTransaction(hour: hour, amount: amount, description: description);
 
   @override
   Future<void> addTransaction({

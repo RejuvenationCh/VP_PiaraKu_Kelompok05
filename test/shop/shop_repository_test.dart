@@ -8,7 +8,7 @@ import 'package:vp_afl3_group5/domain/models/game_failure.dart';
 void main() {
   test('NFR-TST-02: error service diubah jadi GameFailure', () async {
     final repository = ShopRepositoryImpl(
-        ShopService(failureRate: 1, random: Random(42)));
+        shopService: ShopService(failureRate: 1, random: Random(42)));
 
     await expectLater(
         repository.fetchCatalog(), throwsA(GameFailure.shopUnavailable));

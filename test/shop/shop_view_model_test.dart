@@ -20,9 +20,16 @@ void main() {
       inventory: inventory,
       clock: clock,
       buyItem: BuyItemUseCase(
-          shop: shop, wallet: wallet, inventory: inventory, clock: clock),
+        shop: shop,
+        wallet: wallet,
+        inventory: inventory,
+        clock: clock,
+      ),
       sellItem: SellItemUseCase(
-          wallet: wallet, inventory: inventory, clock: clock),
+        wallet: wallet,
+        inventory: inventory,
+        clock: clock,
+      ),
     );
 
     final taps = [

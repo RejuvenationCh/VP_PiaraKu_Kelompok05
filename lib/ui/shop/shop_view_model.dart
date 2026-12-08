@@ -6,16 +6,9 @@ import '../../data/repositories/shop_repository.dart';
 import '../../data/repositories/wallet_repository.dart';
 import '../../domain/models/game_failure.dart';
 import '../../domain/models/item.dart';
-/// Shop-related limits and pricing rules.
-/// Kept with the view model so the UI remains usable even when the
-/// shared rules module is unavailable.
-abstract final class ShopRules {
-  static const int bagCapacity = 20;
-  static const int minQuantity = 1;
-  static const int maxQuantity = 5;
-
-  static int sellPrice(int buyPrice) => (buyPrice / 2).floor();
-}
+import '../../domain/rules/game_rules.dart';
+import '../../domain/use_cases/buy_item_use_case.dart';
+import '../../domain/use_cases/sell_item_use_case.dart';
 
 /// Satu baris tas yang siap ditampilkan.
 class InventoryEntry {
@@ -32,26 +25,25 @@ class ShopViewModel extends ChangeNotifier {
     required WalletRepository wallet,
     required InventoryRepository inventory,
     required GameClockRepository clock,
-    required dynamic buyItem,
-    required dynamic sellItem,
+    required BuyItemUseCase buyItem,
+    required SellItemUseCase sellItem,
   })  : _shop = shop,
         _wallet = wallet,
         _inventory = inventory,
         _clock = clock,
         _buyItem = buyItem,
         _sellItem = sellItem {
-          
     _wallet.addListener(_notify);
     _inventory.addListener(_notify);
     _clock.addListener(_notify);
-        }
+  }
 
   final ShopRepository _shop;
   final WalletRepository _wallet;
   final InventoryRepository _inventory;
   final GameClockRepository _clock;
-  final dynamic _buyItem;
-  final dynamic _sellItem;
+  final BuyItemUseCase _buyItem;
+  final SellItemUseCase _sellItem;
 
   List<Item> _catalog = const [];
   final Map<String, int> _quantities = {};
@@ -71,9 +63,9 @@ class ShopViewModel extends ChangeNotifier {
   int get coins => _wallet.balance;
   int get hour => _clock.currentHour;
   int get bagCount => _inventory.totalCount;
-  int get bagCapacity => ShopRules.bagCapacity;
+  int get bagCapacity => GameRules.maxInventoryCapacity;
   List<int> get quantityOptions => [
-        for (var q = ShopRules.minQuantity; q <= ShopRules.maxQuantity; q++) q
+      for (var q = 1; q <= GameRules.maxInventoryCapacity; q++) q
       ];
 
   List<InventoryEntry> get inventory => [
@@ -81,12 +73,12 @@ class ShopViewModel extends ChangeNotifier {
           InventoryEntry(
             ItemCatalog.byId(entry.key),
             entry.value,
-            ShopRules.sellPrice(ItemCatalog.byId(entry.key).price),
+            GameRules.sellPrice(ItemCatalog.byId(entry.key).price),
           ),
       ];
 
   int quantityOf(String itemId) =>
-      _quantities[itemId] ?? ShopRules.minQuantity;
+      _quantities[itemId] ?? 1;
 
   void setQuantity(String itemId, int quantity) {
     _quantities[itemId] = quantity;

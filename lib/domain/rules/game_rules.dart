@@ -41,3 +41,15 @@ abstract final class GameRules {
   /// 50% of purchase price, rounded down (FR-TKO-04, FR-EKS-05).
   static int sellPrice(int purchasePrice) => purchasePrice ~/ 2;
 }
+
+/// Aturan Modul B (Shop & Wallet).
+abstract final class ShopRules {
+  /// Kapasitas tas, memakai batas bersama dari GameRules.
+  static const int bagCapacity = GameRules.maxInventoryCapacity;
+
+  /// Jumlah maksimal bola di tas.
+  static const int maxBall = 3; // TODO: cek angka di SRS (FR-TKO)
+
+  /// Batas pembelian obat per hari (TW-07).
+  static const int medicinePerDay = 3; // TODO: cek angka di SRS (TW-07)
+}
