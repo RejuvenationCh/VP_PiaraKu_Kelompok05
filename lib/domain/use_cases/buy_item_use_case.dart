@@ -18,8 +18,6 @@ class BuyItemUseCase {
         _inventory = inventory,
         _clock = clock;
 
-  static const int maxBalls = 5;
-
   final ShopRepository _shop;
   final WalletRepository _wallet;
   final InventoryRepository _inventory;
@@ -30,23 +28,25 @@ class BuyItemUseCase {
     final day = GameRules.dayOf(hour);
     final total = item.price * quantity;
 
-    // Validasi lokal, sebelum menghubungi server.
-    if (quantity < 1 || quantity > GameRules.maxInventoryCapacity) {
+    // Validasi lokal sesuai urutan FR-TKO-03, sebelum menghubungi server.
+    if (quantity < 1 || quantity > ShopRules.maxBuyQuantity) {
       throw GameFailure.invalidQuantity;
     }
     if (item.id == ItemCatalog.bola.id &&
-        _inventory.countOf(item.id) + quantity > maxBalls) {
+        (quantity > ShopRules.maxBall ||
+            _inventory.countOf(item.id) >= ShopRules.maxBall)) {
       throw GameFailure.ballLimit;
-    }
-    if (_inventory.totalCount + quantity > GameRules.maxInventoryCapacity) {
-      throw GameFailure.bagFull;
-    }
-    if (item.id == ItemCatalog.obat.id &&
-        _inventory.purchasedOn(day, item.id) + quantity > 3) {
-      throw GameFailure.medicineSoldOut;
     }
     if (_wallet.balance < total) {
       throw GameFailure.notEnoughCoins;
+    }
+    if (_inventory.totalCount + quantity > ShopRules.bagCapacity) {
+      throw GameFailure.bagFull;
+    }
+    if (item.id == ItemCatalog.obat.id &&
+        _inventory.purchasedOn(day, item.id) + quantity >
+            ShopRules.medicinePerDay) {
+      throw GameFailure.medicineSoldOut;
     }
 
     // Kalau server gagal, exception keluar di sini dan tidak ada yang berubah.

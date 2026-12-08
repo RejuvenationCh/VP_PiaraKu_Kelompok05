@@ -48,9 +48,12 @@ abstract final class ShopRules {
   /// Kapasitas tas, memakai batas bersama dari GameRules.
   static const int bagCapacity = GameRules.maxInventoryCapacity;
 
-  /// Jumlah maksimal bola di tas.
-  static const int maxBall = 3; // TODO: cek angka di SRS (FR-TKO)
+  /// Jumlah maksimal bola di tas (FR-TKO-03).
+  static const int maxBall = 1;
+
+  /// Jumlah pembelian per transaksi (FR-TKO-03: 1-5).
+  static const int maxBuyQuantity = 5;
 
   /// Batas pembelian obat per hari (TW-07).
-  static const int medicinePerDay = 3; // TODO: cek angka di SRS (TW-07)
+  static const int medicinePerDay = GameRules.maxObatPerDay;
 }
