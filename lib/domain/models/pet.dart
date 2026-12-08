@@ -1,4 +1,4 @@
-import '../rules/game_rules.dart';
+import '../../rules/game_rules.dart';
 
 enum PetStage { baby, teen, adult }
 
