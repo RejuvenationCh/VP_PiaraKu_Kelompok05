@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vp_afl3_group5/main.dart';
 import 'package:vp_afl3_group5/ui/achievements/achievement_screen.dart';
 import 'package:vp_afl3_group5/ui/expeditions/expedition_screen.dart';
-import 'package:vp_afl3_group5/ui/pets/views/pet_screen.dart';
+import 'package:vp_afl3_group5/ui/pets/views/PetScreen.dart';
 import 'package:vp_afl3_group5/ui/shop/shop_screen.dart';
 import 'package:vp_afl3_group5/ui/wallet/wallet_screen.dart';
 

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'ui/achievements/achievement_screen.dart';
 import 'ui/expeditions/expedition_screen.dart';
-import 'ui/pets/views/pet_screen.dart';
+import 'ui/pets/views/PetScreen.dart';
 import 'ui/shop/shop_screen.dart';
 import 'ui/wallet/wallet_screen.dart';
 

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../domain/models/pet.dart';
 import '../../../domain/rules/game_rules.dart';
 import '../../../domain/rules/pet_rules.dart';
-import '../../pets/viewmodels/pet_view_model.dart';
+import '../viewmodels/PetViewModel.dart';
 
 /// UI-01 + UI-02. View ini hanya mengenal SATU ViewModel dan tidak meng-import
 /// repository / use-case / service (NFR-ARS-02). App bar (chip koin + Hour n)
