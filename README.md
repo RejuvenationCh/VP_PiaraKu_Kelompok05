@@ -1,18 +1,37 @@
-# vp_afl3_group5
+# PiaraKu (VP_PiaraKu_Kelompok05)
 
-A new Flutter project.
+Virtual pet Flutter app built with MVVM (`ChangeNotifier` + `ListenableBuilder`) and a clean data layer for Visual Programming Module 3.
 
-## Getting Started
+## Team Members & Module Ownership
 
-This project is a starting point for a Flutter application.
+| Member | Student ID (NIM) | Module |
+|---|---|---|
+| Chris Brilianto Chandra | `2086022510022` | Shared (`StorageService`, `GameRules`, `AppDependencies`, `GameShell`, integration) |
+| Intan Adhara Tangkelangi | `2086022510041` | Module A (Pets & Time: `FR-WKT`, `FR-PET`) |
+| Mellinda Anggryani | `2086022510012` | Module B (Shop & Wallet: `FR-TKO`) |
+| Kevin Stello Liling Paseru | `2086022510029` | Module C (Expeditions & Achievements: `FR-EKS`, `FR-PCP`) |
 
-A few resources to get you started if this is your first Flutter project:
+## Group Twists
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **`TW-01` (Greedy cat):** Pets at home gain Hunger `+12` per hour instead of `+10` (`GameRules.homeHungerPerHour = 12`).
+- **`TW-07` (Medicine stock):** At most `2` Obat can be bought per day; further purchases are rejected with `"Stok Obat habis"` (`GameRules.maxObatPerDay = 2`, persisted via `StorageKeys.purchaseLog`).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# VP_PiaraKu_Kelompok05
+## How to Run the App
+
+```bash
+flutter pub get
+flutter run -d chrome
+```
+
+*(Replace `-d chrome` with your Android emulator or `-d macos` as needed.)*
+
+## How to Run the Tests
+
+```bash
+flutter test
+```
+
+## Architecture & ADRs
+
+- Architecture decisions are documented in [docs/ADR.md](docs/ADR.md).
+- Layer structure: `View -> ViewModel -> UseCase -> Repository -> Service` (`lib/ui/`, `lib/domain/`, `lib/data/`, assembled in `lib/dependencies.dart`).

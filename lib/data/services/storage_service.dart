@@ -14,8 +14,10 @@ abstract final class StorageKeys {
   static const String claimedExpeditionCount =
       'piaraku.claimed_expedition_count';
   static const String achievements = 'piaraku.achievements';
+  static const String purchaseLog = 'piaraku.purchase_log';
 }
 
+/// Local key-value persistence service wrapping shared_preferences (Section 3.2).
 class StorageService {
   StorageService(SharedPreferences prefs) : _prefs = prefs;
 

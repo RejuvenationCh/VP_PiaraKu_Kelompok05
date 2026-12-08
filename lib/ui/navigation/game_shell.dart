@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../achievements/achievement_screen.dart';
-import '../expeditions/expedition_screen.dart';
-import '../pets/pet_screen.dart';
 import '../shop/shop_screen.dart';
 import '../wallet/wallet_screen.dart';
 import 'game_shell_view_model.dart';
@@ -14,24 +11,28 @@ class GameShell extends StatelessWidget {
     super.key,
     required this.viewModel,
     this.screens = const [
-      PetScreen(),
+      Center(child: Text('Belum ada layar peliharaan.')),
       ShopScreen(),
-      ExpeditionScreen(),
-      AchievementScreen(),
+      Center(child: Text('Belum ada layar ekspedisi.')),
+      Center(child: Text('Belum ada layar pencapaian.')),
     ],
+    this.walletBuilder,
   });
 
   final GameShellViewModel viewModel;
   final List<Widget> screens;
+  final WidgetBuilder? walletBuilder;
 
   void _openWallet(BuildContext context) {
     Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (context) => ListenableBuilder(
-          listenable: viewModel,
-          builder: (context, _) =>
-              WalletScreen(coins: viewModel.coins, hour: viewModel.hour),
-        ),
+        builder:
+            walletBuilder ??
+            (context) => ListenableBuilder(
+              listenable: viewModel,
+              builder: (context, _) =>
+                  WalletScreen(coins: viewModel.coins, hour: viewModel.hour),
+            ),
       ),
     );
   }

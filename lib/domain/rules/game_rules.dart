@@ -23,14 +23,15 @@ abstract final class GameRules {
 
   // Hourly stat changes (used by Pet.afterHour)
   static const int hoursPerDay = 24;
-  static const int homeHungerPerHour = 10;
+  static const int homeHungerPerHour = 12;
   static const int homeHappinessPerHour = -5;
   static const int homeEnergyPerHour = -5;
   static const int sleepEnergyPerHour = 20;
   static const int sleepHungerPerHour = 5;
   static const int expeditionHungerPerHour = 5;
 
-  // Cross-module capacity limit (Module B Shop + Module C Expedition rewards)
+  // Cross-module capacity and twist limits
+  static const int maxObatPerDay = 2;
   static const int maxInventoryCapacity = 10;
 
   static int clampStat(int value) => value.clamp(minStat, maxStat);
@@ -40,4 +41,19 @@ abstract final class GameRules {
 
   /// 50% of purchase price, rounded down (FR-TKO-04, FR-EKS-05).
   static int sellPrice(int purchasePrice) => purchasePrice ~/ 2;
+}
+
+/// Aturan Modul B (Shop & Wallet).
+abstract final class ShopRules {
+  /// Kapasitas tas, memakai batas bersama dari GameRules.
+  static const int bagCapacity = GameRules.maxInventoryCapacity;
+
+  /// Jumlah maksimal bola di tas (FR-TKO-03).
+  static const int maxBall = 1;
+
+  /// Jumlah pembelian per transaksi (FR-TKO-03: 1-5).
+  static const int maxBuyQuantity = 5;
+
+  /// Batas pembelian obat per hari (TW-07).
+  static const int medicinePerDay = GameRules.maxObatPerDay;
 }
