@@ -9,18 +9,13 @@ import 'action_result.dart';
 /// FR-PET-03. Menyentuh pet, inventori (Bola) dan dompet -> use-case.
 class PlayPetUseCase {
   PlayPetUseCase({
-    required PetRepository pets,
-    required InventoryRepository inventory,
-    required WalletRepository wallet,
-    required GameClockRepository clock,
-    required ExpeditionRepository expeditions,
-    required AchievementTracker tracker,
-  })  : _pets = pets,
-        _inventory = inventory,
-        _wallet = wallet,
-        _clock = clock,
-        _expeditions = expeditions,
-        _tracker = tracker;
+    required this._pets,
+    required this._inventory,
+    required this._wallet,
+    required this._clock,
+    required this._expeditions,
+    required this._tracker,
+  });
 
   final PetRepository _pets;
   final InventoryRepository _inventory;

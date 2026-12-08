@@ -31,16 +31,12 @@ class ClaimRewardOutcome {
 
 class ClaimRewardUseCase {
   ClaimRewardUseCase({
-    required ExpeditionRepository expeditionRepository,
-    required WalletRepository walletRepository,
-    required InventoryRepository inventoryRepository,
-    required GameClockRepository clockRepository,
-    required AchievementTracker achievementTracker,
-  })  : _expeditionRepository = expeditionRepository,
-        _walletRepository = walletRepository,
-        _inventoryRepository = inventoryRepository,
-        _clockRepository = clockRepository,
-        _achievementTracker = achievementTracker;
+    required this._expeditionRepository,
+    required this._walletRepository,
+    required this._inventoryRepository,
+    required this._clockRepository,
+    required this._achievementTracker,
+  });
 
   final ExpeditionRepository _expeditionRepository;
   final WalletRepository _walletRepository;

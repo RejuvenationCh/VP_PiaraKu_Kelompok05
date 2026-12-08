@@ -8,12 +8,10 @@ import 'advance_time_use_case.dart';
 /// dijalankan untuk setiap jam (pet lain mengikuti kondisinya sendiri).
 class SleepPetUseCase {
   SleepPetUseCase({
-    required PetRepository pets,
-    required ExpeditionRepository expeditions,
-    required AdvanceTimeUseCase advanceTime,
-  })  : _pets = pets,
-        _expeditions = expeditions,
-        _advanceTime = advanceTime;
+    required this._pets,
+    required this._expeditions,
+    required this._advanceTime,
+  });
 
   final PetRepository _pets;
   final ExpeditionRepository _expeditions;

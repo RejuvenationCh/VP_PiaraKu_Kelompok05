@@ -6,12 +6,10 @@ import '../models/pet.dart';
 
 class StartExpeditionUseCase {
   StartExpeditionUseCase({
-    required ExpeditionRepository expeditionRepository,
-    required PetRepository petRepository,
-    required GameClockRepository clockRepository,
-  })  : _expeditionRepository = expeditionRepository,
-        _petRepository = petRepository,
-        _clockRepository = clockRepository;
+    required this._expeditionRepository,
+    required this._petRepository,
+    required this._clockRepository,
+  });
 
   final ExpeditionRepository _expeditionRepository;
   final PetRepository _petRepository;

@@ -11,16 +11,12 @@ import '../../domain/use_cases/start_expedition_use_case.dart';
 
 class ExpeditionViewModel extends ChangeNotifier {
   ExpeditionViewModel({
-    required ExpeditionRepository expeditionRepository,
-    required PetRepository petRepository,
-    required GameClockRepository clockRepository,
-    required StartExpeditionUseCase startExpedition,
-    required ClaimRewardUseCase claimReward,
-  })  : _expeditionRepository = expeditionRepository,
-        _petRepository = petRepository,
-        _clockRepository = clockRepository,
-        _startExpedition = startExpedition,
-        _claimReward = claimReward {
+    required this._expeditionRepository,
+    required this._petRepository,
+    required this._clockRepository,
+    required this._startExpedition,
+    required this._claimReward,
+  }) {
     _expeditionRepository.addListener(_onDependencyChanged);
     _petRepository.addListener(_onDependencyChanged);
     _clockRepository.addListener(_onDependencyChanged);

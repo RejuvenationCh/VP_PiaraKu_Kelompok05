@@ -21,18 +21,13 @@ class InventoryEntry {
 
 class ShopViewModel extends ChangeNotifier {
   ShopViewModel({
-    required ShopRepository shop,
-    required WalletRepository wallet,
-    required InventoryRepository inventory,
-    required GameClockRepository clock,
-    required BuyItemUseCase buyItem,
-    required SellItemUseCase sellItem,
-  })  : _shop = shop,
-        _wallet = wallet,
-        _inventory = inventory,
-        _clock = clock,
-        _buyItem = buyItem,
-        _sellItem = sellItem {
+    required this._shop,
+    required this._wallet,
+    required this._inventory,
+    required this._clock,
+    required this._buyItem,
+    required this._sellItem,
+  }) {
     _wallet.addListener(_notify);
     _inventory.addListener(_notify);
     _clock.addListener(_notify);

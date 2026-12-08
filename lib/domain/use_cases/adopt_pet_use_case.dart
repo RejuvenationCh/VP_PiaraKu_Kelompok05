@@ -10,14 +10,11 @@ import 'action_result.dart';
 /// dan UI-01 (pet pertama saat game pertama kali dibuka).
 class AdoptPetUseCase {
   AdoptPetUseCase({
-    required PetRepository pets,
-    required WalletRepository wallet,
-    required GameClockRepository clock,
-    required AchievementTracker tracker,
-  }) : _pets = pets,
-       _wallet = wallet,
-       _clock = clock,
-       _tracker = tracker;
+    required this._pets,
+    required this._wallet,
+    required this._clock,
+    required this._tracker,
+  });
 
   final PetRepository _pets;
   final WalletRepository _wallet;

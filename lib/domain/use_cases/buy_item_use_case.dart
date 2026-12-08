@@ -9,14 +9,11 @@ import '../rules/game_rules.dart';
 /// Beli item: validasi dulu, baru hubungi server, lalu ubah dompet dan tas.
 class BuyItemUseCase {
   BuyItemUseCase({
-    required ShopRepository shop,
-    required WalletRepository wallet,
-    required InventoryRepository inventory,
-    required GameClockRepository clock,
-  })  : _shop = shop,
-        _wallet = wallet,
-        _inventory = inventory,
-        _clock = clock;
+    required this._shop,
+    required this._wallet,
+    required this._inventory,
+    required this._clock,
+  });
 
   final ShopRepository _shop;
   final WalletRepository _wallet;

@@ -26,10 +26,9 @@ abstract class ExpeditionRepository implements Listenable {
 class ExpeditionRepositoryImpl extends ChangeNotifier
     implements ExpeditionRepository {
   ExpeditionRepositoryImpl({
-    required ExpeditionService service,
-    required StorageService storage,
-  })  : _service = service,
-        _storage = storage {
+    required this._service,
+    required this._storage,
+  }) {
     _restore();
   }
 

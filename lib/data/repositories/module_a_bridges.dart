@@ -62,10 +62,9 @@ class ModuleAExpeditionBridge implements module_a.ExpeditionRepository {
 /// Bridges Module A's GameEvent notifications into Module C's AchievementTracker.
 class ModuleAAchievementBridge implements module_a.AchievementTracker {
   ModuleAAchievementBridge({
-    required module_c.AchievementTracker tracker,
-    required PetRepository pets,
-  }) : _tracker = tracker,
-       _pets = pets;
+    required this._tracker,
+    required this._pets,
+  });
 
   final module_c.AchievementTracker _tracker;
   final PetRepository _pets;

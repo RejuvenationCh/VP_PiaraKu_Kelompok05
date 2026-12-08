@@ -11,16 +11,12 @@ import '../rules/pet_rules.dart';
 /// (5) ekspedisi selesai, (6) evaluasi pencapaian.
 class AdvanceTimeUseCase {
   AdvanceTimeUseCase({
-    required GameClockRepository clock,
-    required PetRepository pets,
-    required WalletRepository wallet,
-    required ExpeditionRepository expeditions,
-    required AchievementTracker tracker,
-  })  : _clock = clock,
-        _pets = pets,
-        _wallet = wallet,
-        _expeditions = expeditions,
-        _tracker = tracker;
+    required this._clock,
+    required this._pets,
+    required this._wallet,
+    required this._expeditions,
+    required this._tracker,
+  });
 
   final GameClockRepository _clock;
   final PetRepository _pets;

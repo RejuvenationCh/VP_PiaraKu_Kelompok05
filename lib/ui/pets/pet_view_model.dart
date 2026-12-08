@@ -17,24 +17,16 @@ import '../../domain/use_cases/sleep_pet_use_case.dart';
 /// exception (NFR-ARS-09).
 class PetViewModel extends ChangeNotifier {
   PetViewModel({
-    required PetRepository pets,
-    required GameClockRepository clock,
-    required InventoryRepository inventory,
-    required ExpeditionRepository expeditions,
-    required FeedPetUseCase feedPet,
-    required PlayPetUseCase playPet,
-    required SleepPetUseCase sleepPet,
-    required AdvanceTimeUseCase advanceTime,
-    required AdoptPetUseCase adoptPet,
-  })  : _pets = pets,
-        _clock = clock,
-        _inventory = inventory,
-        _expeditions = expeditions,
-        _feedPet = feedPet,
-        _playPet = playPet,
-        _sleepPet = sleepPet,
-        _advanceTime = advanceTime,
-        _adoptPet = adoptPet {
+    required this._pets,
+    required this._clock,
+    required this._inventory,
+    required this._expeditions,
+    required this._feedPet,
+    required this._playPet,
+    required this._sleepPet,
+    required this._advanceTime,
+    required this._adoptPet,
+  }) {
     // Layar otomatis ikut berubah bila pemilik data berubah (NFR-ARS-07).
     _pets.addListener(notifyListeners);
     _clock.addListener(notifyListeners);

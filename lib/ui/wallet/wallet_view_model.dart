@@ -6,10 +6,9 @@ import '../../domain/models/coin_transaction.dart';
 
 class WalletViewModel extends ChangeNotifier {
   WalletViewModel({
-    required WalletRepository wallet,
-    required GameClockRepository clock,
-  })  : _wallet = wallet,
-        _clock = clock {
+    required this._wallet,
+    required this._clock,
+  }) {
     _wallet.addListener(notifyListeners);
     _clock.addListener(notifyListeners);
   }

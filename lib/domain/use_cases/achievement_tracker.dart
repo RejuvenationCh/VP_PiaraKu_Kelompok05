@@ -8,12 +8,10 @@ import '../repositories/wallet_repository.dart';
 
 class AchievementTracker extends ChangeNotifier {
   AchievementTracker({
-    required AchievementRepository achievementRepository,
-    required WalletRepository walletRepository,
-    required GameClockRepository clockRepository,
-  })  : _achievementRepository = achievementRepository,
-        _walletRepository = walletRepository,
-        _clockRepository = clockRepository {
+    required this._achievementRepository,
+    required this._walletRepository,
+    required this._clockRepository,
+  }) {
     _walletRepository.addListener(_onWalletChanged);
   }
 

@@ -10,16 +10,12 @@ import 'action_result.dart';
 /// repository (NFR-ARS-05).
 class FeedPetUseCase {
   FeedPetUseCase({
-    required PetRepository pets,
-    required InventoryRepository inventory,
-    required GameClockRepository clock,
-    required ExpeditionRepository expeditions,
-    required AchievementTracker tracker,
-  })  : _pets = pets,
-        _inventory = inventory,
-        _clock = clock,
-        _expeditions = expeditions,
-        _tracker = tracker;
+    required this._pets,
+    required this._inventory,
+    required this._clock,
+    required this._expeditions,
+    required this._tracker,
+  });
 
   final PetRepository _pets;
   final InventoryRepository _inventory;

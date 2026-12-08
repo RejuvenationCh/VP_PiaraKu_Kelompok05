@@ -7,12 +7,10 @@ import '../rules/game_rules.dart';
 /// Jual satu item dari tas dengan harga 50% dari harga beli.
 class SellItemUseCase {
   SellItemUseCase({
-    required WalletRepository wallet,
-    required InventoryRepository inventory,
-    required GameClockRepository clock,
-  })  : _wallet = wallet,
-        _inventory = inventory,
-        _clock = clock;
+    required this._wallet,
+    required this._inventory,
+    required this._clock,
+  });
 
   final WalletRepository _wallet;
   final InventoryRepository _inventory;
